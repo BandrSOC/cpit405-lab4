@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Great Auto Parts - Order Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Great Auto Parts - Order Form</h1>
+    <form id="parts-order" method="post">
+      <label for="first-name">First Name:</label>
+      <input id="first-name" name="firstName" type="text" autocomplete="given-name" placeholder="Enter your first name" required>
+
+      <label for="last-name">Last Name:</label>
+      <input id="last-name" name="lastName" type="text" autocomplete="family-name" placeholder="Enter your last name" required>
+
+      <label for="email">Email:</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" required>
+
+      <label for="phone">Phone number:</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="Enter your phone number" required>
+
+      <label for="make">Make:</label>
+      <input id="make" name="make" type="text" placeholder="Make" required>
+
+      <label for="model">Model:</label>
+      <input id="model" name="model" type="text" placeholder="Model" required>
+
+      <label for="year">Year:</label>
+      <input id="year" name="year" type="number" min="1886" max="9999" step="1" placeholder="Year" required>
+
+      <label for="date">Date:</label>
+      <input id="date" name="date" type="date" required>
+
+      <label for="spare-part">Spare Part:</label>
+      <input id="spare-part" name="part" type="text" placeholder="Enter the spare part you need" required>
+
+      <label for="quantity">Quantity:</label>
+      <input id="quantity" name="quantity" type="number" min="1" step="1" placeholder="Enter the quantity of the spare part you need" required>
+
+      <label for="comment">Comment:</label>
+      <textarea id="comment" name="comment" placeholder="Enter your comment"></textarea>
+      <button type="submit">Submit</button>
+      <output id="confirmation" aria-live="polite"></output>
+    </form>
+  </main>
+  <script>
+    const form = document.querySelector("#parts-order");
+    const confirmation = document.querySelector("#confirmation");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const fields = form.elements;
+      confirmation.textContent = `Demo request for ${fields.quantity.value} × ${fields.part.value} (${fields.year.value} ${fields.make.value} ${fields.model.value}). No order was sent.`;
+    });
+    form.addEventListener("input", () => {
+      confirmation.textContent = "";
+    });
+  </script>
+</body>
+</html>
